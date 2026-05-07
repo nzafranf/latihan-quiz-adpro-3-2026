@@ -7,8 +7,8 @@ pub mod counter {
     tonic::include_proto!("counter");
 }
 
-pub struct MyCounter {  
-    // TODO: Define the shared state field here using Arc and Mutex
+pub struct MyCounter {
+    value: Arc<Mutex<i32>>,
 }
 
 #[tonic::async_trait]
@@ -18,22 +18,22 @@ impl CounterService for MyCounter {
         request: Request<IncrementRequest>,
     ) -> Result<Response<CounterResponse>, Status> {
         let amt = request.into_inner().amount;
-        
-        // TODO: 1. Lock the mutex
-        // TODO: 2. Increment the value
-        // TODO: 3. Return the new total in a CounterResponse
-        
-        unimplemented!()
+
+        let mut val = self.value.lock().map_err(|_| Status::internal("Lock poisoned"))?;
+        *val += amt;
+        let total = *val;
+
+        Ok(Response::new(CounterResponse { total }))
     }
 
     async fn get_total(
         &self,
         _request: Request<Empty>,
     ) -> Result<Response<CounterResponse>, Status> {
-        // TODO: 1. Lock the mutex
-        // TODO: 2. Return the current value in a CounterResponse
-        
-        unimplemented!()
+        let val = self.value.lock().map_err(|_| Status::internal("Lock poisoned"))?;
+        let total = *val;
+
+        Ok(Response::new(CounterResponse { total }))
     }
 }
 
@@ -41,19 +41,17 @@ impl CounterService for MyCounter {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let addr = "[::1]:50051".parse()?;
 
-    // TODO: Initialize the shared counter state (starting at 0)
-    
-    // TODO: Instantiate the service with the shared state
-    // let service = MyCounter { ... };
+    let counter_state = Arc::new(Mutex::new(0));
+
+    let service = MyCounter { value: counter_state };
 
     println!("CounterServer listening on {}", addr);
 
-    /* 
     Server::builder()
         .add_service(CounterServiceServer::new(service))
         .serve(addr)
         .await?;
-    */
 
     Ok(())
 }
+

@@ -1,0 +1,10 @@
+# Quiz 3 Essay Answers
+
+## 1. Contention & Safety
+Rust’s ownership model, combined with the `Send` and `Sync` traits, ensures that data is either uniquely owned or shared safely across threads at compile-time. If a type implements `Send`, it can be transferred between threads; if it implements `Sync`, it can be accessed from multiple threads via references. In the gRPC task, even though the compiler guarantees no two threads can violate memory safety, we still need a `Mutex` because gRPC calls are asynchronous and concurrent. The `Mutex` provides the necessary runtime synchronization (interior mutability) to allow multiple concurrent requests to safely mutate the same shared integer without causing a data race.
+
+## 2. Throughput vs. Latency
+In a read-heavy service, a `Mutex` can become a bottleneck because it allows only one thread to access the data at a time, regardless of whether it is reading or writing. By using `RwLock<T>` (Read-Write Lock), we can improve throughput by allowing multiple "readers" to access the counter simultaneously. Only "writers" (threads calling `increment`) would require exclusive access. This reduces "Waiting" time for read requests, effectively lowering latency and increasing the number of concurrent requests the server can handle compared to a standard `Mutex`.
+
+## 3. The Cost of Synchronization
+Java’s `synchronized` keyword and object headers involve significant runtime overhead, as every object carries a monitor and locking often involves complex JVM intrinsics that may result in context switching. In contrast, Rust’s `Arc<Mutex<T>>` follows the "Zero-Cost Abstractions" principle. If the code were single-threaded, the `Arc` and `Mutex` wouldn't exist in the final optimized binary if they were unused. Furthermore, Rust’s `Mutex` is a thin wrapper around the OS-level primitives (like `pthread_mutex_t` on Linux or `SRWLOCK` on Windows), and the `Arc` only adds a simple atomic reference count. This leads to more predictable performance metrics in profilers, as the overhead is explicit and minimal compared to the JVM's "fat locks."
