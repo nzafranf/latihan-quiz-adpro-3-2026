@@ -1,0 +1,20 @@
+syntax = "proto3";
+package counter;
+
+service CounterService {
+  // Increments the counter by a given amount and returns the new total.
+  rpc Increment (IncrementRequest) returns (CounterResponse);
+  
+  // Retrieves the current total.
+  rpc GetTotal (Empty) returns (CounterResponse);
+}
+
+message IncrementRequest {
+  int32 amount = 1;
+}
+
+message CounterResponse {
+  int32 total = 1;
+}
+
+message Empty {}

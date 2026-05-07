@@ -1,0 +1,103 @@
+   0.121989500s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="counter-server"}: cargo::core::compiler::fingerprint: stale: changed "C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\build.rs"
+   0.122024500s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="counter-server"}: cargo::core::compiler::fingerprint:           (vs) "C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\target\\debug\\.fingerprint\\quiz3-counter-8baf59849116754d\\dep-build-script-build-script-build"
+   0.122032000s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="counter-server"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 13422622172, nanos: 319267200 } < FileTime { seconds: 13422622701, nanos: 47454600 }
+   0.135278800s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="counter-server"}: cargo::core::compiler::fingerprint: fingerprint error for quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3)/Check { test: false }/TargetInner { name: "counter-server", doc: true, ..: with_path("C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\src\\main.rs", Edition2021) }
+   0.135333800s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="counter-server"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3\target\debug\.fingerprint\quiz3-counter-3f8fb39c0a7b1350\bin-counter-server`
+
+Caused by:
+    The system cannot find the file specified. (os error 2)
+
+Stack backtrace:
+   0: git_midx_writer_dump
+   1: git_midx_writer_dump
+   2: git_midx_writer_dump
+   3: git_midx_writer_dump
+   4: git_filter_source_repo
+   5: git_filter_source_repo
+   6: git_filter_source_repo
+   7: git_filter_source_repo
+   8: git_filter_source_repo
+   9: git_filter_source_repo
+  10: git_filter_source_repo
+  11: git_libgit2_prerelease
+  12: <unknown>
+  13: <unknown>
+  14: <unknown>
+  15: <unknown>
+  16: git_midx_writer_dump
+  17: git_filter_source_repo
+  18: git_midx_writer_dump
+  19: BaseThreadInitThunk
+  20: RtlUserThreadStart
+   0.149957300s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint error for quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3)/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-build", "C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\build.rs", Edition2021) }
+   0.149987300s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="build-script-build"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3\target\debug\.fingerprint\quiz3-counter-aeb7a090b2c1ead9\run-build-script-build-script-build`
+
+Caused by:
+    The system cannot find the file specified. (os error 2)
+
+Stack backtrace:
+   0: git_midx_writer_dump
+   1: git_midx_writer_dump
+   2: git_midx_writer_dump
+   3: git_midx_writer_dump
+   4: git_filter_source_repo
+   5: git_filter_source_repo
+   6: git_filter_source_repo
+   7: git_filter_source_repo
+   8: git_filter_source_repo
+   9: git_filter_source_repo
+  10: git_filter_source_repo
+  11: git_filter_source_repo
+  12: git_filter_source_repo
+  13: git_libgit2_prerelease
+  14: <unknown>
+  15: <unknown>
+  16: <unknown>
+  17: <unknown>
+  18: git_midx_writer_dump
+  19: git_filter_source_repo
+  20: git_midx_writer_dump
+  21: BaseThreadInitThunk
+  22: RtlUserThreadStart
+   0.152244400s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint dirty for quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3)/Build/TargetInner { ..: custom_build_target("build-script-build", "C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\build.rs", Edition2021) }
+   0.152295500s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="build-script-build"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\target\\debug\\.fingerprint\\quiz3-counter-8baf59849116754d\\dep-build-script-build-script-build", reference_mtime: FileTime { seconds: 13422622172, nanos: 319267200 }, stale: "C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\build.rs", stale_mtime: FileTime { seconds: 13422622701, nanos: 47454600 } }))
+   0.178055500s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="counter-server"}: cargo::core::compiler::fingerprint: fingerprint error for quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3)/Check { test: true }/TargetInner { name: "counter-server", doc: true, ..: with_path("C:\\Users\\Fadil\\Downloads\\Universitaet\\Matkul\\Semester 4\\Adpro\\quiz\\quiz3\\src\\main.rs", Edition2021) }
+   0.178092600s  INFO prepare_target{force=false package_id=quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3) target="counter-server"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3\target\debug\.fingerprint\quiz3-counter-afce9d31f4b35c73\test-bin-counter-server`
+
+Caused by:
+    The system cannot find the file specified. (os error 2)
+
+Stack backtrace:
+   0: git_midx_writer_dump
+   1: git_midx_writer_dump
+   2: git_midx_writer_dump
+   3: git_midx_writer_dump
+   4: git_filter_source_repo
+   5: git_filter_source_repo
+   6: git_filter_source_repo
+   7: git_filter_source_repo
+   8: git_filter_source_repo
+   9: git_filter_source_repo
+  10: git_filter_source_repo
+  11: git_libgit2_prerelease
+  12: <unknown>
+  13: <unknown>
+  14: <unknown>
+  15: <unknown>
+  16: git_midx_writer_dump
+  17: git_filter_source_repo
+  18: git_midx_writer_dump
+  19: BaseThreadInitThunk
+  20: RtlUserThreadStart
+   Compiling quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3)
+error: failed to run custom build command for `quiz3-counter v0.1.0 (C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3)`
+note: To improve backtraces for build dependencies, set the CARGO_PROFILE_DEV_BUILD_OVERRIDE_DEBUG=true environment variable to enable debug information generation.
+
+Caused by:
+  process didn't exit successfully: `C:\Users\Fadil\Downloads\Universitaet\Matkul\Semester 4\Adpro\quiz\quiz3\target\debug\build\quiz3-counter-8baf59849116754d\build-script-build` (exit code: 1)
+  --- stdout
+  cargo:rerun-if-changed=proto/counter.proto
+  cargo:rerun-if-changed=proto
+
+  --- stderr
+  Error: Custom { kind: NotFound, error: "Could not find `protoc`. If `protoc` is installed, try setting the `PROTOC` environment variable to the path of the `protoc` binary. Try installing `protobuf-compiler` or `protobuf` using your package manager. It is also available at https://github.com/protocolbuffers/protobuf/releases  For more information: https://docs.rs/prost-build/#sourcing-protoc" }
